@@ -7,7 +7,7 @@ export default {
   kit: {
     // Every route is prerendered to plain HTML, so search engines and AI crawlers read the full
     // content without running JavaScript. 404.html is the fallback Cloudflare Pages serves.
-    adapter: adapter({ fallback: '404.html', strict: true }),
+    adapter: adapter({ fallback: '404.html', strict: true, pages: 'dist', assets: 'dist' }),
     prerender: { handleHttpError: 'fail', handleMissingId: 'fail' },
   },
 };
