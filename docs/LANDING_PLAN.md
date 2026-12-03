@@ -234,3 +234,20 @@ subdomainnya. Kartu, footer, dan diagram hero ikut berubah.
   sport.poscare.id.
 - Navbar: "Masuk" menjadi pilihan SpaCare / SportCare. FAQ dan dokumen legal diperbarui
   (`LEGAL_EFFECTIVE_DATE` 2026-10-11).
+
+---
+
+## Redesign Desember 2026: SvelteKit + Bun
+
+Situs dibangun ulang dengan SvelteKit (prerender statis) dan Bun, mengikuti skill
+`landing-page-design` (elayadesign) dan efek yang diadaptasi dari ReactBits dan Aceternity UI.
+Pratinjau yang disetujui: versi 3 di artifact "PosCare Redesign Preview".
+
+Urutan halaman: hero (dot grid interaktif, judul dengan kata industri yang berganti, tab enam
+produk, layar 3D yang meluruskan diri saat di-scroll) · logo loop · tanpa/dengan PosCare · bento
+manfaat (spotlight card, count up) · tagline yang menyala per kata · produk (tilted card untuk
+SpaCare dan SportCare, kartu untuk empat produk segera hadir) · tiga langkah (tracing beam) ·
+testimoni (hanya tampil bila ada testimoni asli) · FAQ · CTA akhir (moving border) · footer.
+
+Produk baru: **FoodCare** (warung, kafe, restoran) dan **PharmaCare** (apotek dan toko obat),
+berstatus segera hadir.

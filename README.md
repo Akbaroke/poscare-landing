@@ -118,35 +118,53 @@ PosCare dikelola oleh **PT Akbar Teknologi Utama**, Bekasi, Indonesia.
 ## Tentang repo ini
 
 Repo ini berisi situs **poscare.id**: landing page PosCare beserta halaman Kebijakan Privasi dan
-Syarat & Ketentuan. Rencana isi halaman (sitemap, copy, arah visual, CTA) ada di
-[`docs/LANDING_PLAN.md`](./docs/LANDING_PLAN.md).
+Syarat & Ketentuan.
 
-Stack: Astro (situs statis), Tailwind CSS v4, Plus Jakarta Sans (self-host), ikon lucide.
+**Stack:** SvelteKit 2 (Svelte 5) dengan `adapter-static` dan **Bun**. Semua halaman di-render jadi
+HTML statis saat build, jadi mesin pencari dan crawler AI membaca isi lengkap tanpa menjalankan
+JavaScript. Font Geist dan ikon Phosphor di-host sendiri (tidak ada permintaan ke pihak ketiga).
+Desain mengikuti skill `landing-page-design` (elayadesign), dengan efek yang diadaptasi dari
+ReactBits dan Aceternity UI sebagai komponen Svelte kecil.
 
 ```bash
-pnpm install
-pnpm dev        # http://localhost:4321
-pnpm build      # hasil statis di dist/
-pnpm check      # astro check (TypeScript) + prettier --check
+bun install
+bun run dev        # http://localhost:5173
+bun run build      # hasil statis di build/
+bun run preview    # cek hasil build
+bun run check      # svelte-check (TypeScript) + prettier --check
 ```
+
+### SEO dan ramah AI
+
+- Meta, Open Graph, dan canonical per halaman (`src/lib/components/Seo.svelte`).
+- Data terstruktur JSON-LD: Organization, WebSite, daftar SoftwareApplication, dan FAQPage
+  (`src/lib/structured.ts`).
+- `/sitemap.xml`, `/robots.txt` (mengizinkan GPTBot, ClaudeBot, PerplexityBot, dan lainnya).
+- `/llms.txt` dan `/llms-full.txt`: ringkasan PosCare, produk, FAQ, kontak, dan dokumen legal
+  dalam teks polos, dibangun dari data yang sama dengan halaman.
 
 <details>
 <summary>Struktur dan cara mengubah konten</summary>
 
 ```
 src/
-  data/site.ts          # kontak, perusahaan, harga SpaCare, URL SpaCare
-  data/products.ts      # daftar produk + status (diagram hero, kartu, footer)
-  data/legal/           # isi Kebijakan Privasi & Syarat & Ketentuan
-  assets/brand/         # logo PosCare dan logo tiap produk
-  components/sections/  # satu file per section landing
-  pages/                # index, privasi, syarat, 404
+  lib/data/site.ts          # kontak, perusahaan, harga SpaCare, URL produk
+  lib/data/products.ts      # enam produk + status (hero, kartu, footer, llms.txt, JSON-LD)
+  lib/data/faq.ts           # FAQ di halaman, JSON-LD, dan llms.txt
+  lib/data/testimonials.ts  # testimoni asli (bagian testimoni tersembunyi selama kosong)
+  lib/data/legal/           # isi Kebijakan Privasi & Syarat & Ketentuan
+  lib/assets/               # logo produk dan screenshot SportCare
+  lib/components/sections/  # satu komponen per bagian landing
+  lib/actions/              # efek: reveal, spotlight, tilt, magnet, scroll
+  routes/                   # /, /privasi, /syarat, sitemap.xml, llms.txt, llms-full.txt
 ```
 
-- **Produk baru rilis:** di `src/data/products.ts` ubah `status` menjadi `'available'`, isi `href`
-  ke subdomainnya, dan `cta`. Diagram hero, kartu solusi, dan footer ikut berubah.
-- **Dokumen legal berubah:** perbarui isi di `src/data/legal/` dan naikkan `LEGAL_EFFECTIVE_DATE`.
-  Disarankan ditinjau konsultan hukum sebelum dipakai resmi.
+- **Produk baru rilis:** di `src/lib/data/products.ts` ubah `status` menjadi `'available'`, isi
+  `href` subdomainnya, `features`, dan `offer`. Semua bagian halaman ikut berubah.
+- **Testimoni:** tambahkan ke `src/lib/data/testimonials.ts` hanya kutipan asli dari owner yang
+  sudah memberi izin. Bagian testimoni muncul otomatis begitu daftarnya berisi.
+- **Dokumen legal berubah:** perbarui isi di `src/lib/data/legal/` dan naikkan
+  `LEGAL_EFFECTIVE_DATE`. Disarankan ditinjau konsultan hukum sebelum dipakai resmi.
 
 </details>
 
@@ -155,5 +173,7 @@ src/
 Situs di-deploy ke **Cloudflare Pages** dari branch `main`: setiap push ke `main` otomatis
 ter-deploy.
 
-- Build command `pnpm build`, output `dist`, Node 22 (dari `.node-version`).
-- Custom domain `poscare.id`. Header keamanan dan cache aset ada di `public/_headers`.
+- Build command `bun install && bun run build`, output directory `build`.
+- Cloudflare Pages memakai Bun otomatis bila ada `bun.lock`; versinya bisa dikunci lewat variabel
+  `BUN_VERSION` (mis. `1.4.4`). Node 22 dari `.node-version`.
+- Custom domain `poscare.id`. Header keamanan dan cache aset ada di `static/_headers`.
