@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/brand/poscare-logo.png" alt="PosCare" height="72" />
+  <img src="src/lib/assets/brand/poscare-logo.png" alt="PosCare" height="72" />
 </p>
 
 <p align="center"><strong>Business Operations Platform</strong><br />Kelola bisnis lebih mudah dalam satu platform.</p>
